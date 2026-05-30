@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}DijiKala - Home{% endblock %}
+{% block content %}
+
+<div class="hero">
+    <h1>Welcome to DijiKala</h1>
+    <p>Discover products from hundreds of stores</p>
+</div>
+
+<div class="container">
+    <form method="get" class="search-bar">
+        <input type="text" name="q" placeholder="Search products..." value="{{ query }}">
+        <select name="category">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if selected_category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if query or selected_category %}
+            <a href="/" class="btn btn-outline">Clear</a>
+        {% endif %}
+    </form>
+
+    <div class="page-header">
+        <h1>Latest Products</h1>
+        <span class="badge badge-red">{{ products.count }} items</span>
+    </div>
+
+    {% if products %}
+        <div class="card-grid">
+            {% for product in products %}
+            <div class="card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <div class="card-no-img">📦</div>
+                {% endif %}
+                <div class="card-body">
+                    <h3>{{ product.name }}</h3>
+                    <div class="price">${{ product.price }}</div>
+                    <div class="store-name">🏪 {{ product.store.name }}</div>
+                    {% if product.stock > 0 %}
+                        <div class="stock">✅ In Stock ({{ product.stock }})</div>
+                    {% else %}
+                        <div class="stock" style="color:#dc3545">❌ Out of Stock</div>
+                    {% endif %}
+                    {% if user.is_authenticated %}
+                        {% if product.stock > 0 %}
+                            <a href="/cart/add/{{ product.id }}/" class="btn btn-primary" style="width:100%;text-align:center">Add to Cart</a>
+                        {% endif %}
+                    {% else %}
+                        <a href="/login/" class="btn btn-outline" style="width:100%;text-align:center">Login to Buy</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="text-align:center;color:#888;padding:3rem">No products found.</p>
+    {% endif %}
+</div>
+{% endblock %}

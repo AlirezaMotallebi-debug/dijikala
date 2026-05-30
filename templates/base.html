@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DijiKala{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">🛍 DijiKala</a>
+    <ul class="nav-links">
+        <li><a href="/stores/">All Stores</a></li>
+        {% if user.is_authenticated %}
+            {% if user.is_staff %}
+                <li><a href="/admin/">Admin Panel</a></li>
+            {% endif %}
+            {% if user.seller_profile %}
+    <li><a href="/seller/">Seller Panel</a></li>
+{% endif %}
+            <li><a href="/seller/">Seller Panel</a></li>
+            <li><a href="/customer/">My Account</a></li>
+            <li><a href="/cart/">🛒 Cart</a></li>
+            <li><a href="/logout/" class="btn-nav">Logout</a></li>
+        {% else %}
+            <li><a href="/login/">Login</a></li>
+            <li><a href="/signup/" class="btn-nav">Sign Up</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer>
+    <p>© 2024 DijiKala — Simple Marketplace &nbsp;|&nbsp; <a href="/stores/">Browse Stores</a> &nbsp;|&nbsp; <a href="/signup/">Join as Seller</a></p>
+</footer>
+
+</body>
+</html>

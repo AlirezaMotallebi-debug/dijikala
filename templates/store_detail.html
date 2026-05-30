@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}{{ store.name }} - DijiKala{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>🏪 {{ store.name }}</h1>
+            <p style="color:#888;margin-top:0.3rem">{{ store.description }}</p>
+        </div>
+        {% if is_owner %}
+            <a href="/seller/add-product/{{ store.id }}/" class="btn btn-primary">+ Add Product</a>
+        {% endif %}
+    </div>
+
+    {% if products %}
+        <div class="card-grid">
+            {% for product in products %}
+            <div class="card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <div class="card-no-img">📦</div>
+                {% endif %}
+                <div class="card-body">
+                    <h3>{{ product.name }}</h3>
+                    <div class="price">${{ product.price }}</div>
+                    <p style="font-size:0.85rem;color:#666;margin-bottom:0.8rem">{{ product.description|truncatewords:15 }}</p>
+                    {% if product.stock > 0 %}
+                        <div class="stock">✅ Stock: {{ product.stock }}</div>
+                    {% else %}
+                        <div class="stock" style="color:#dc3545">❌ Out of Stock</div>
+                    {% endif %}
+                    {% if user.is_authenticated and product.stock > 0 %}
+                        <a href="/cart/add/{{ product.id }}/" class="btn btn-primary" style="width:100%;text-align:center;margin-top:0.5rem">Add to Cart</a>
+                    {% elif not user.is_authenticated %}
+                        <a href="/login/" class="btn btn-outline" style="width:100%;text-align:center;margin-top:0.5rem">Login to Buy</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="text-align:center;color:#888;padding:3rem">No products in this store yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

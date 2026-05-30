@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Cart - DijiKala{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-header"><h1>🛒 Shopping Cart</h1></div>
+    {% if cart_items %}
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>${{ item.product.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.get_total }}</td>
+                    <td><a href="/cart/remove/{{ item.id }}/" class="btn btn-danger">Remove</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="cart-total">Total: ${{ total }}</div>
+        <div style="text-align:right">
+            <a href="/checkout/" class="btn btn-success">✅ Checkout</a>
+        </div>
+    {% else %}
+        <div style="text-align:center;padding:4rem;background:#fff;border-radius:10px">
+            <p style="font-size:3rem">🛒</p>
+            <p style="color:#888;margin:1rem 0">Your cart is empty.</p>
+            <a href="/" class="btn btn-primary">Continue Shopping</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

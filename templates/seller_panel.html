@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Seller Panel - DijiKala{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Seller Panel</h1>
+        <a href="/seller/create-store/" class="btn btn-primary">+ Create Store</a>
+    </div>
+    {% if stores %}
+        <div class="card-grid">
+            {% for store in stores %}
+            <div class="panel-card">
+                <h2>🏪 {{ store.name }}</h2>
+                <div class="info-row"><span>Products</span><span>{{ store.products.count }}</span></div>
+                <div class="info-row"><span>Balance</span><span>${{ store.balance }}</span></div>
+                <div style="margin-top:1rem;display:flex;gap:0.5rem">
+                    <a href="/stores/{{ store.id }}/" class="btn btn-outline">View Store</a>
+                    <a href="/seller/add-product/{{ store.id }}/" class="btn btn-primary">+ Add Product</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="panel-card" style="text-align:center;padding:3rem">
+            <p style="color:#888;margin-bottom:1rem">You don't have any stores yet.</p>
+            <a href="/seller/create-store/" class="btn btn-primary">Create Your First Store</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
